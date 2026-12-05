@@ -228,26 +228,35 @@ section {
    RESPONSIVE DESIGN (মোবাইলের জন্য)
    ========================================== */
 @media screen and (max-width: 768px) {
+    
+    /* হ্যামবার্গার আইকন দেখানোর জন্য */
     .menu-toggle {
         display: flex;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 6px;
+        z-index: 1001; /* মেনুর উপরে রাখার জন্য */
     }
 
+    /* মোবাইলে মেনু লুকানো থাকবে (স্ক্রিনের বাইরে বাম দিকে) */
     .nav-links {
-        position: absolute;
-        top: 100%;
-        left: -100%; /* ডিফল্টভাবে স্ক্রিনের বাইরে থাকবে */
+        position: fixed; /* absolute এর বদলে fixed */
+        top: 70px; /* তোমার নেভবারের উচ্চতা অনুযায়ী (প্রয়োজনে ৬০ বা ৮০ করো) */
+        left: -100%; /* ডিফল্টভাবে স্ক্রিনের বাইরে */
         width: 100%;
-        height: 100vh;
+        height: calc(100vh - 70px); /* পুরো স্ক্রিন জুড়ে থাকবে */
         background: #0a0a0a;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
+        justify-content: flex-start;
+        padding-top: 50px; /* মেনু আইটেমগুলো একটু নিচে থেকে শুরু হবে */
         gap: 40px;
         transition: left 0.4s ease;
         border-top: 1px solid rgba(255, 255, 255, 0.05);
+        z-index: 1000;
     }
 
-    /* মেনু ওপেন হলে */
+    /* মেনু ওপেন হলে (জাভাস্ক্রিপ্ট active ক্লাস যোগ করলে) */
     .nav-links.active {
         left: 0;
     }
